@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>不同星座孩子的培养测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#3d2c4e;--muted:#8a7a9e;--lav:#8b7cf0;--peach:#ffb59e;--pink:#ff8fb5;--card:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(160deg,#2e2456 0%,#5b4a9e 32%,#a87fc9 62%,#ffc9b0 100%);background-attachment:fixed;padding:18px 14px 36px;position:relative;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;background:#fff;border-radius:50%;opacity:.75;animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25;transform:scale(.8)}to{opacity:.95;transform:scale(1.25)}}
+.wrap{max-width:480px;margin:0 auto;position:relative;z-index:1}
+.badge{display:inline-block;background:rgba(255,255,255,.22);color:#fff;font-size:12px;letter-spacing:2px;padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.hero{text-align:center;color:#fff;padding:14px 6px 20px}
+.hero .moon{font-size:44px;line-height:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.25))}
+.hero h1{font-size:30px;line-height:1.3;margin:12px 0 8px;font-weight:800;text-shadow:0 2px 14px rgba(46,36,86,.45)}
+.hero p{font-size:14px;line-height:1.75;opacity:.93}
+.card{background:rgba(255,255,255,.97);border-radius:26px;padding:22px 18px;box-shadow:0 18px 44px rgba(46,36,86,.35)}
+.card h2{font-size:18px;margin-bottom:6px}
+.card .sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sign{border:2px solid #efe9fb;background:linear-gradient(160deg,#faf7ff,#fff3ee);border-radius:18px;padding:14px 4px 11px;text-align:center;cursor:pointer;transition:.18s;font-family:inherit;color:var(--ink)}
+.sign:active{transform:scale(.96)}
+.sign .sym{font-size:26px;display:block;color:var(--lav);line-height:1.2}
+.sign .nm{font-size:14px;font-weight:700;display:block;margin-top:3px}
+.sign .dt{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
+.sign.sel{border-color:var(--pink);background:linear-gradient(160deg,#ffeef4,#fff0e6);box-shadow:0 8px 20px rgba(255,143,181,.35)}
+.btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:999px;padding:16px;font-size:16px;color:#fff;background:linear-gradient(90deg,var(--lav),var(--pink) 60%,var(--peach));box-shadow:0 12px 26px rgba(139,124,240,.45);transition:.18s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--lav);border:2px solid #e3dbfb;box-shadow:none}
+.hidden{display:none!important}
+.fade{animation:fade .38s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back{border:none;background:rgba(255,255,255,.9);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer;color:var(--lav);flex:none;box-shadow:0 4px 14px rgba(46,36,86,.25)}
+.progress{flex:1;height:10px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd9a0,var(--pink));transition:width .35s ease}
+.qnum{color:#fff;font-size:13px;font-weight:700;flex:none;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.qsign{text-align:center;color:#fff;font-size:13px;margin-bottom:10px;opacity:.95}
+.qtext{font-size:20px;line-height:1.55;font-weight:800;margin-bottom:18px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid #f0eafc;background:#fcfaff;border-radius:18px;padding:15px 14px;margin-bottom:11px;cursor:pointer;font-family:inherit;font-size:15px;line-height:1.6;color:var(--ink);transition:.16s}
+.opt .emo{font-size:20px;flex:none;line-height:1.4}
+.opt:active,.opt.picked{border-color:var(--pink);background:linear-gradient(120deg,#fff0f5,#fff4ec);transform:scale(.99)}
+.poster{border-radius:28px;padding:28px 20px 22px;color:#fff;text-align:center;position:relative;overflow:hidden;background:linear-gradient(165deg,#3a2d6e 0%,#7a63c8 38%,#c98bb8 72%,#ffb59e 100%);box-shadow:0 20px 48px rgba(46,36,86,.45)}
+.poster::before{content:"✦  ·  ✧  ·  ✦";position:absolute;top:14px;left:0;right:0;font-size:12px;letter-spacing:8px;opacity:.7}
+.poster .psym{font-size:62px;line-height:1.15;margin-top:14px;text-shadow:0 6px 24px rgba(0,0,0,.3)}
+.poster .psign{font-size:15px;letter-spacing:3px;opacity:.95}
+.poster h2{font-size:27px;line-height:1.35;margin:8px 0 6px;font-weight:800}
+.poster .ptag{font-size:13.5px;line-height:1.75;opacity:.95;max-width:330px;margin:0 auto}
+.kws{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.kws span{background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.45);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
+.savehint{text-align:center;color:#fff;font-size:13px;margin:14px 0 4px;opacity:.95}
+.sections{margin-top:16px;display:grid;gap:12px}
+.sec{background:rgba(255,255,255,.97);border-radius:20px;padding:17px 16px;box-shadow:0 10px 26px rgba(46,36,86,.22)}
+.sec h3{font-size:15.5px;margin-bottom:8px}
+.sec p,.sec li{font-size:14px;line-height:1.85;color:#55466b}
+.sec ul{padding-left:18px}
+.sec .do{color:#2e8b6e;font-weight:700}.sec .dont{color:#d96a8a;font-weight:700}
+.action{background:linear-gradient(120deg,#fff6ec,#ffeef4);border:2px dashed #ffb59e}
+.foot{text-align:center;color:rgba(255,255,255,.85);font-size:11.5px;line-height:1.8;margin-top:22px;padding:0 10px}
+.mt{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+
+  <!-- 开始屏 -->
+  <section id="screen-start">
+    <div class="hero">
+      <div class="moon">🌙✨</div>
+      <span class="badge">宝 妈 专 属 · 趣 味 测 试</span>
+      <h1>不同星座孩子的<br>培养测试</h1>
+      <p>每个孩子都有自己的小宇宙 🪐<br>先选宝宝的星座，再回答 12 个日常小问题，<br>看看更适合他/她的陪伴与培养角度。</p>
+    </div>
+    <div class="card fade">
+      <h2>① 宝宝是什么星座？</h2>
+      <p class="sub">按出生日期选就可以啦，选好后点下方按钮开始。</p>
+      <div class="signs" id="signs"></div>
+      <button class="btn mt" id="startBtn" disabled>选好啦，开始测试 →</button>
+    </div>
+    <p class="foot">本测试为趣味娱乐，结果仅供参考，不能替代专业教育评估。<br>每个孩子都是独一无二的，星座只是一个观察小角度 🌷</p>
+  </section>
+
+  <!-- 答题屏 -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <button class="back" id="backBtn" aria-label="上一题">‹</button>
+      <div class="progress"><i id="bar"></i></div>
+      <span class="qnum" id="qnum">1 / 12</span>
+    </div>
+    <p class="qsign" id="qsign"></p>
+    <div class="card fade" id="qcard">
+      <p class="qtext" id="qtext"></p>
+      <div id="opts"></div>
+    </div>
+    <p class="foot">凭平时最真实的样子选就好，没有对错 💛</p>
+  </section>
+
+  <!-- 结果屏 -->
+  <section id="screen-result" class="hidden">
+    <div class="poster fade" id="poster"></div>
+    <p class="savehint">📸 长按截图保存这张专属海报，发给家人一起看</p>
+    <div class="sections" id="sections"></div>
+    <button class="btn mt" id="againBtn">↺ 重新测一次</button>
+    <button class="btn ghost mt" id="shareBtn">复制结果文案，分享给宝妈朋友</button>
+    <p class="foot">本测试为趣味娱乐，结果仅供参考，不能替代专业教育评估。<br>愿每个宝宝都被温柔地看见，慢慢长大 🌙</p>
+  </section>
+
+</div>
+<script>
+"use strict";
+/* 星星背景 */
+(function(){var s=document.getElementById("stars");for(var i=0;i<70;i++){var d=document.createElement("i");var z=(Math.random()*2.4+1).toFixed(1);d.style.width=z+"px";d.style.height=z+"px";d.style.left=(Math.random()*100)+"%";d.style.top=(Math.random()*100)+"%";d.style.animationDelay=(Math.random()*2.5)+"s";s.appendChild(d);}})();
+
+/* 星座数据：气质 / 优势 / 沟通 / 避开 / 学习 / 兴趣 / 本周行动 */
+var SIGNS=[
+{name:"白羊座",sym:"♈",date:"3.21–4.19",kw:["元气满满","行动派","直来直去"],tag:"像一颗小太阳，想到就想马上试试看。",strength:"行动力与勇气很突出，愿意第一个尝试新事物，带头时特别有感染力。",talk:"指令短一点、具体一点，多用“我们一起出发”式的邀请；表扬要及时，夸他做到的那一步。",avoid:"避免长时间说教和当众否定，他的自尊心其实很要强，冷静下来再聊效果更好。",study:"适合短时高频、带一点小挑战和即时反馈的学习方式，比如计时小任务、闯关式练习。",hobby:"球类、游泳、武术、舞蹈等能释放能量的运动；手工拼搭也能练耐心。",action:"这周陪他完成一个“小小挑战”：比如自己整理书包或学会一个新动作，完成后认真夸他坚持的那一刻。"},
+{name:"金牛座",sym:"♉",date:"4.20–5.20",kw:["踏实稳重","感官敏锐","慢热专注"],tag:"像一棵小树苗，按自己的节奏稳稳生长。",strength:"耐心和坚持是他的宝藏，喜欢的东西能钻研很久，对美和味道也很有感觉。",talk:"提前预告变化、给足适应时间；用温和坚定的语气，说到做到，他会非常信任你。",avoid:"避免突然改变计划又催促他立刻配合，也别用“你怎么这么慢”催他，越催越僵。",study:"适合规律作息、循序渐进的积累型学习，重复练习对他很有效，环境安静舒适更专注。",hobby:"绘画、烘焙、园艺、乐器、陶艺等能动手又能慢慢打磨的兴趣。",action:"这周和他一起做一样好吃的或种一盆小植物，让他体验“慢慢来，也能做得很好”。"},
+{name:"双子座",sym:"♊",date:"5.21–6.20",kw:["好奇宝宝","表达欲强","反应灵敏"],tag:"小脑袋里装着十万个为什么，眼睛总是亮晶晶。",strength:"好奇心和语言天赋突出，学新东西快，和人聊天、讲故事都是他的主场。",talk:"多跟他聊天、认真回答他的问题；把要求变成有趣的对话或小游戏，他配合度更高。",avoid:"避免用“别问了”打断他的好奇，也别一次给太多重复枯燥的任务，容易分心。",study:"适合多样化、互动式的学习：讲给别人听、角色扮演、短视频式小知识点轮换。",hobby:"主持朗诵、编程启蒙、魔术、乐器、辩论与故事创作都很对味。",action:"这周请他当一次“小老师”，把今天学到的一个小知识讲给你听，并录下来留作纪念。"},
+{name:"巨蟹座",sym:"♋",date:"6.21–7.22",kw:["温柔细腻","重感情","想象力丰富"],tag:"心里有一片柔软的海，特别珍惜身边的人。",strength:"共情力强、记性好、想象力丰富，是个很会照顾别人感受的小暖宝。",talk:"先抱抱、先共情再讲道理；给他一个安心的小角落和固定的睡前仪式，安全感满满。",avoid:"避免用冷落或“不理你了”来管教，他会记很久；批评时对事不对人，语气放软。",study:"在熟悉安心的环境里学得最好，适合故事化、画面化的记忆方法。",hobby:"绘画、写作、烘焙、照顾小动物、音乐等温暖治愈的兴趣。",action:"这周和他一起整理一个“回忆盒子”，放进照片和小物件，聊聊每件东西的故事。"},
+{name:"狮子座",sym:"♌",date:"7.23–8.22",kw:["自信大方","爱表现","热情仗义"],tag:"天生的小主角，笑起来整间屋子都亮了。",strength:"自信、有领导感、很讲义气，愿意为朋友出头，舞台感和感染力都很强。",talk:"多给正向关注和展示机会；私下提醒、公开表扬，他会把你的话听进心里。",avoid:"避免当众批评或拿他和别人比较，面子受损时容易闹情绪，其实哄一哄就好。",study:"适合有展示出口的学习：学完表演出来、参加小比赛，荣誉感是最好的动力。",hobby:"舞蹈、戏剧、主持、球类、绘画等能站上“小舞台”的兴趣。",action:"这周给他安排一次家庭小表演，哪怕只有一首歌，也请全家认真当观众鼓掌。"},
+{name:"处女座",sym:"♍",date:"8.23–9.22",kw:["细心认真","爱整洁","追求完美"],tag:"小小细节控，做事有条理又靠谱。",strength:"观察细致、逻辑清晰、做事认真，是老师和伙伴都很放心的孩子。",talk:"把要求说清楚、列成小清单，他会做得很好；肯定他的努力过程，而不只是结果。",avoid:"避免只挑错不夸奖，也别说“差不多就行了”敷衍他，他需要被认真对待。",study:"适合条理化学习：错题本、思维导图、按步骤拆解，成就感来自“全部搞定”。",hobby:"拼图、科学实验、书法、乐器、整理收纳类手工都很适合。",action:"这周陪他一起把书桌或玩具区整理成他喜欢的样子，并夸夸他的条理性。"},
+{name:"天秤座",sym:"♎",date:"9.23–10.23",kw:["温和友善","爱美","讲道理"],tag:"像一阵舒服的风，和谁都能好好相处。",strength:"审美在线、情商高、善于协调，是小伙伴里的“和平使者”。",talk:"多给他选择题而不是命令题；讲道理时摆事实、听他说完，他很吃这一套。",avoid:"避免用强硬语气逼他立刻做决定，选择困难时帮他缩小到两个选项就好。",study:"适合合作式学习和美感强的材料，环境好看、氛围和谐时效率更高。",hobby:"绘画、舞蹈、音乐、手工设计、团队运动都很对味。",action:"这周让他来决定一次家庭小安排，比如晚餐吃什么或周末去哪儿，并认真执行他的选择。"},
+{name:"天蝎座",sym:"♏",date:"10.24–11.22",kw:["专注深刻","意志坚定","直觉敏锐"],tag:"安静的外表下，藏着一颗很有力量的心。",strength:"专注力与意志力惊人，认定的事会坚持到底，观察力和直觉都很敏锐。",talk:"尊重他的隐私和节奏，坦诚沟通、不绕弯子；答应他的事一定要做到，信任是钥匙。",avoid:"避免当众揭短或用激将法，也别翻旧账，他记得比谁都清楚。",study:"适合深度钻研型学习，一个主题挖到底；安静独立的空间最能让他进入状态。",hobby:"棋类、科学探索、游泳、侦探故事、乐器等需要专注的兴趣。",action:"这周陪他深挖一个他感兴趣的问题，比如查一查恐龙或宇宙的资料，做成一页小笔记。"},
+{name:"射手座",sym:"♐",date:"11.23–12.21",kw:["乐观开朗","爱自由","探索欲强"],tag:"像一支快乐的小箭，总想看看更远的地方。",strength:"乐观、坦率、适应力强，对世界充满好奇，走到哪儿都能交到朋友。",talk:"用讲故事和讲道理的方式沟通，给他适度的自由空间；约定好边界，框内随便跑。",avoid:"避免把日程排得太满、管得太细，束缚感会让他想逃，留白反而更自律。",study:"适合体验式、走出去的学习：博物馆、自然观察、旅行中的小任务记得最牢。",hobby:"骑行、球类、露营、地理天文、语言学习都很适合。",action:"这周带他去一个没去过的小地方探险，哪怕只是家附近的新公园，也请他当小向导。"},
+{name:"摩羯座",sym:"♑",date:"12.22–1.19",kw:["沉稳自律","目标感强","内敛努力"],tag:"小小年纪就有大将风范，一步一个脚印。",strength:"自律、有毅力、责任感强，答应的事会默默做到，是很让人放心的孩子。",talk:"把他当小大人一样商量，目标拆小步、进度看得见；他的努力要被看见，别只夸懂事。",avoid:"避免只谈成绩不谈感受，也别总说“你要更努力”，他其实已经很拼了。",study:"适合计划型学习：周计划、打卡表、阶段性小目标，稳定推进最出效果。",hobby:"棋类、书法、乐器、登山、编程等能长期积累的兴趣。",action:"这周和他一起定一个小目标并贴在墙上，完成后一起庆祝，告诉他你为他骄傲。"},
+{name:"水瓶座",sym:"♒",date:"1.20–2.18",kw:["想法独特","独立自主","热心肠"],tag:"脑子里装着一个与众不同的小宇宙。",strength:"创意十足、独立思考、对朋友热心，常常能想出大人都想不到的点子。",talk:"尊重他的奇思妙想，先好奇再引导；规则讲清原因，他认同了就会自觉遵守。",avoid:"避免用“大家都这样”压他，也别嘲笑他的怪想法，那是他的天赋在发芽。",study:"适合探究式、项目式学习：自己提问题、自己找答案，科技类工具很加分。",hobby:"编程、机器人、天文、发明手工、绘画创作都很对味。",action:"这周请他发明一个解决家里小麻烦的办法，哪怕天马行空，也陪他试一试。"},
+{name:"双鱼座",sym:"♓",date:"2.19–3.20",kw:["浪漫梦幻","同理心强","艺术感"],tag:"像一条在梦里游泳的小鱼，温柔又有灵气。",strength:"想象力与同理心出众，对音乐、色彩和故事特别敏感，很有艺术天分。",talk:"语气柔和、多用画面和故事沟通；他情绪低落时先陪伴，道理晚一点再说。",avoid:"避免大声呵斥和冷嘲热讽，他容易把话听进心里默默难过，需要温柔而坚定的边界。",study:"适合音乐、画面辅助的记忆法，睡前复习和故事串联知识点效果很好。",hobby:"绘画、音乐、舞蹈、故事创作、游泳等梦幻又有美感的兴趣。",action:"这周睡前和他一起编一个故事，一人一句接龙，把他的想象力好好珍藏起来。"}
+];
+
+/* 12 道日常行为题；trait: explore好奇探索 / focus专注坚持 / gentle温柔敏感 / social开朗社交 */
+var QUESTIONS=[
+{q:"到了一个没去过的地方，宝宝通常会？",opts:[
+["👀","东张西望，什么都想摸一摸看一看","explore"],
+["🧸","先抱紧熟悉的玩具，观察一会儿","gentle"],
+["🤗","很快就和其他小朋友玩到一起","social"],
+["🎯","盯着最感兴趣的一样东西看很久","focus"]]},
+{q:"玩玩具的时候，他/她更像哪一种？",opts:[
+["🧩","一个玩具能专心玩很久，玩出花样","focus"],
+["🔄","换来换去，每个都想试一下","explore"],
+["👧","最喜欢拉着小伙伴一起玩","social"],
+["🏠","爱玩过家家，照顾娃娃很细心","gentle"]]},
+{q:"遇到不会的难题（比如拼图拼不上），他/她会？",opts:[
+["💪","不放弃，自己一遍遍试","focus"],
+["💡","换个方法，或者拆开重来","explore"],
+["🙋","马上喊妈妈/老师帮忙","social"],
+["😢","有点着急，需要安慰一下","gentle"]]},
+{q:"在幼儿园/学校里，老师更可能怎么形容他/她？",opts:[
+["🌞","开朗活泼，朋友很多","social"],
+["📚","坐得住，听讲认真","focus"],
+["❓","问题特别多，脑子转得快","explore"],
+["🌷","懂事体贴，会照顾同学","gentle"]]},
+{q:"听到喜欢的音乐时，他/她会？",opts:[
+["💃","立刻跟着扭起来，还拉你一起","social"],
+["🎵","安静地听，表情很陶醉","gentle"],
+["🥁","研究这个声音是怎么发出来的","explore"],
+["🎹","想学着弹/唱，一遍遍练习","focus"]]},
+{q:"和小伙伴闹了小矛盾，他/她通常？",opts:[
+["🤝","很快就和好，像没事一样","social"],
+["💭","会记在心里，需要聊聊才释怀","gentle"],
+["🧠","讲道理，分个对错","focus"],
+["🎈","转头就被别的新鲜事吸引走了","explore"]]},
+{q:"妈妈说“该收玩具啦”，他/她的反应是？",opts:[
+["✅","乖乖收好，还分类摆放","focus"],
+["🎮","把收拾变成游戏，边玩边收","explore"],
+["🥺","撒撒娇，想再玩一会儿","gentle"],
+["👯","喊小伙伴/家人一起收","social"]]},
+{q:"看绘本或动画片时，他/她最爱？",opts:[
+["🦖","科普探险类，什么都想知道","explore"],
+["🧚","温馨感人的故事，容易共情","gentle"],
+["😂","搞笑热闹的，笑得停不下来","social"],
+["🔍","反复看同一本，细节都记得","focus"]]},
+{q:"学一样新本领（比如骑车、游泳）时，他/她？",opts:[
+["🚀","迫不及待，摔了也不怕","explore"],
+["🐢","慢慢来，一步步练扎实","focus"],
+["👀","先看别人怎么做，再尝试","gentle"],
+["🎉","和朋友一起学最来劲","social"]]},
+{q:"家里来了客人，他/她会？",opts:[
+["🎤","主动打招呼，还表演节目","social"],
+["🙈","先躲一躲，熟了才放开","gentle"],
+["❔","围着客人问东问西","explore"],
+["🍵","默默帮忙端水、拿东西","focus"]]},
+{q:"画画或做手工时，他/她更像？",opts:[
+["🎨","天马行空，颜色大胆","explore"],
+["✏️","一笔一画，很认真仔细","focus"],
+["💌","爱画家人和好朋友","gentle"],
+["🖼️","画完一定要展示给大家看","social"]]},
+{q:"睡前时光，他/她最喜欢？",opts:[
+["📖","听故事，还追问为什么","explore"],
+["🤗","抱抱聊天，说说今天的心情","gentle"],
+["🌙","固定的流程，少一步都不行","focus"],
+["🎭","和家人玩闹一会儿才肯睡","social"]]}
+];
+
+var TRAITS={
+explore:{title:"小小探险家型",kw:"好奇探索",desc:"对世界充满好奇，是他/她最闪亮的底色。给足探索的空间和安全的边界，他/她的学习力会自然生长。",tip:"多带他/她去看、去摸、去试，把问题抛回去：“你觉得为什么呢？”"},
+focus:{title:"专注小匠人型",kw:"专注坚持",desc:"能沉下心来做一件事，是很珍贵的能力。保护好这份专注，他/她会在喜欢的领域慢慢发光。",tip:"他/她专注时尽量不打断，完成后认真肯定那份坚持。"},
+gentle:{title:"温柔小太阳型",kw:"温柔敏感",desc:"细腻、体贴、感受力强，是他/她与生俱来的温柔。被好好理解的孩子，内心会非常有力量。",tip:"先共情、再引导；稳定的陪伴和仪式感，是他/她最好的安全感来源。"},
+social:{title:"快乐小明星型",kw:"开朗社交",desc:"天生的气氛担当，在人群里如鱼得水。把社交力用在合作与表达上，会是很大的优势。",tip:"多给展示和合作的机会，也教他/她倾听和轮流，魅力会更上一层。"}
+};
+
+var state={sign:-1,idx:0,answers:[]};
+var $=function(id){return document.getElementById(id);};
+
+/* 渲染星座 */
+var signsEl=$("signs");
+SIGNS.forEach(function(s,i){
+  var b=document.createElement("button");b.className="sign";b.type="button";
+  b.innerHTML='<span class="sym">'+s.sym+'</span><span class="nm">'+s.name+'</span><span class="dt">'+s.date+'</span>';
+  b.onclick=function(){state.sign=i;var all=signsEl.children;for(var j=0;j<all.length;j++)all[j].classList.remove("sel");b.classList.add("sel");$("startBtn").disabled=false;$("startBtn").textContent="我是"+s.name+"宝宝，开始测试 →";};
+  signsEl.appendChild(b);
+});
+
+function show(id){["screen-start","screen-quiz","screen-result"].forEach(function(x){$(x).classList.toggle("hidden",x!==id);});window.scrollTo({top:0,behavior:"smooth"});}
+
+$("startBtn").onclick=function(){if(state.sign<0)return;state.idx=0;state.answers=[];show("screen-quiz");renderQ();};
+
+function renderQ(){
+  var q=QUESTIONS[state.idx];
+  $("qnum").textContent=(state.idx+1)+" / "+QUESTIONS.length;
+  $("bar").style.width=((state.idx)/QUESTIONS.length*100)+"%";
+  $("qsign").textContent=SIGNS[state.sign].sym+" "+SIGNS[state.sign].name+"宝宝 · 第 "+(state.idx+1)+" 题";
+  $("qtext").textContent=q.q;
+  var box=$("opts");box.innerHTML="";
+  q.opts.forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    if(state.answers[state.idx]===o[2])b.classList.add("picked");
+    b.innerHTML='<span class="emo">'+o[0]+'</span><span>'+o[1]+'</span>';
+    b.onclick=function(){
+      state.answers[state.idx]=o[2];
+      var all=box.children;for(var j=0;j<all.length;j++)all[j].classList.remove("picked");b.classList.add("picked");
+      $("bar").style.width=((state.idx+1)/QUESTIONS.length*100)+"%";
+      setTimeout(function(){
+        if(state.idx<QUESTIONS.length-1){state.idx++;renderQ();}
+        else{renderResult();}
+      },260);
+    };
+    box.appendChild(b);
+  });
+  var card=$("qcard");card.classList.remove("fade");void card.offsetWidth;card.classList.add("fade");
+}
+
+$("backBtn").onclick=function(){
+  if(state.idx>0){state.idx--;renderQ();}
+  else{show("screen-start");}
+};
+
+function renderResult(){
+  var s=SIGNS[state.sign];
+  var score={explore:0,focus:0,gentle:0,social:0};
+  state.answers.forEach(function(t){if(score.hasOwnProperty(t))score[t]++;});
+  var order=Object.keys(score).sort(function(a,b){return score[b]-score[a];});
+  var main=TRAITS[order[0]],second=TRAITS[order[1]];
+  var title=s.name+" · "+main.title;
+
+  $("poster").innerHTML=
+    '<div class="psym">'+s.sym+'</div>'+
+    '<div class="psign">'+s.name+'宝宝的培养画像</div>'+
+    '<h2>'+main.title+'</h2>'+
+    '<p class="ptag">'+s.tag+'<br>'+main.desc+'</p>'+
+    '<div class="kws">'+s.kw.map(function(k){return "<span>"+k+"</span>";}).join("")+'<span>✦ '+main.kw+'</span><span>✦ '+second.kw+'</span></div>';
+
+  $("sections").innerHTML=
+    '<div class="sec"><h3>🌟 值得好好呵护的优势</h3><p>'+s.strength+'</p><p style="margin-top:6px">从你的回答看，他/她还带着明显的「'+second.kw+'」气质，两种特质叠加，就是他/她独一无二的样子。</p></div>'+
+    '<div class="sec"><h3>💬 这样沟通更顺畅</h3><p><span class="do">✓ 这样做：</span>'+s.talk+'</p><p style="margin-top:6px"><span class="do">✓ 小提醒：</span>'+main.tip+'</p><p style="margin-top:6px"><span class="dont">✕ 尽量避免：</span>'+s.avoid+'</p></div>'+
+    '<div class="sec"><h3>📚 学习与兴趣方向（参考）</h3><ul><li><b>学习方式：</b>'+s.study+'</li><li><b>兴趣参考：</b>'+s.hobby+'</li></ul><p style="margin-top:6px;color:#8a7a9e;font-size:13px">方向只是参考，宝宝真正喜欢、能坚持的，才是最适合的。</p></div>'+
+    '<div class="sec action"><h3>🌱 本周就能做的一件小事</h3><p>'+s.action+'</p></div>';
+
+  show("screen-result");
+
+  $("shareBtn").onclick=function(){
+    var text="我家"+s.name+"宝宝测出来是「"+main.title+"」"+s.sym+" "+s.kw.join("、")+"。这个《不同星座孩子的培养测试》还给了沟通和兴趣方向参考，宝妈们可以测测看～（趣味参考）";
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){$("shareBtn").textContent="已复制 ✓ 粘贴就能分享";setTimeout(function(){$("shareBtn").textContent="复制结果文案，分享给宝妈朋友";},2200);});
+    }else{$("shareBtn").textContent="长按海报截图，也能分享哦 📸";}
+  };
+}
+
+$("againBtn").onclick=function(){state.idx=0;state.answers=[];show("screen-start");};
+</script>
+</body>
+</html>
